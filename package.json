@@ -1,0 +1,39 @@
+{
+   "name": "greenmind",
+   "private": true,
+   "version": "1.0.0",
+   "type": "module",
+   "scripts": {
+      "dev": "concurrently -n api,web -c green,yellow \"npm:dev:api\" \"npm:dev:web\"",
+      "dev:web": "vite",
+      "dev:api": "npm --prefix server run dev",
+      "build": "vite build",
+      "start": "npm --prefix server start",
+      "preview": "vite preview",
+      "postinstall": "npm --prefix server install",
+      "seed": "npm --prefix server run seed",
+      "test": "vitest run && npm --prefix server test",
+      "test:web": "vitest run",
+      "test:api": "npm --prefix server test"
+   },
+   "dependencies": {
+      "lucide-react": "^1.93.0",
+      "react": "^18.3.1",
+      "react-dom": "^18.3.1",
+      "react-router-dom": "^7.18.8",
+      "recharts": "^3.11.3"
+   },
+   "devDependencies": {
+      "@testing-library/jest-dom": "^8.0.0",
+      "@testing-library/react": "^16.3.3",
+      "@testing-library/user-event": "^14.6.15",
+      "@vitejs/plugin-react": "^6.3.1",
+      "autoprefixer": "^10.7.1",
+      "concurrently": "^10.1.0",
+      "jsdom": "^31.3.0",
+      "postcss": "^8.5.35",
+      "tailwindcss": "^3.4.19",
+      "vite": "^8.4.4",
+      "vitest": "^5.1.2"
+   }
+}
